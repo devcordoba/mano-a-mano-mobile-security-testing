@@ -634,7 +634,8 @@ public class MainActivity extends AppCompatActivity {
                 modo == MODO_ORGANIZACION ? View.VISIBLE : View.GONE
         );
         if (explorar) {
-            aplicarFiltros();
+            // Se vuelve a pedir el catálogo a la API para ver las ofertas nuevas o editadas.
+            cargarOportunidades(editBuscar.getText().toString().trim());
         } else {
             textSinResultados.setVisibility(View.GONE);
         }
