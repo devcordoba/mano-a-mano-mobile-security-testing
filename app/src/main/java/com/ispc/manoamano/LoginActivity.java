@@ -11,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.ispc.manoamano.almacenamiento.SessionManager;
 import com.ispc.manoamano.modelos.LoginRequest;
 import com.ispc.manoamano.modelos.LoginResponse;
@@ -21,6 +22,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etUsuario;
     private EditText etPassword;
+    private TextInputLayout tilPassword;
     private CheckBox checkMantenerSesion;
     private Button btnIngresar;
     private TextView tvIrRegistro;
@@ -36,6 +38,7 @@ public class LoginActivity extends AppCompatActivity {
 
         etUsuario = findViewById(R.id.etUsuarioLogin);
         etPassword = findViewById(R.id.etPasswordLogin);
+        tilPassword = findViewById(R.id.tilPasswordLogin);
         checkMantenerSesion = findViewById(R.id.checkMantenerSesion);
         btnIngresar = findViewById(R.id.btnIngresarLogin);
         tvIrRegistro = findViewById(R.id.tvIrRegistroLogin);
@@ -64,6 +67,9 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void iniciarSesion() {
+
+        // Se limpia el error del intento anterior.
+        tilPassword.setError(null);
 
         String usuario = etUsuario.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
@@ -139,6 +145,13 @@ public class LoginActivity extends AppCompatActivity {
                     protected void onError(int codigo) {
                         btnIngresar.setEnabled(true);
                         findViewById(R.id.rueditaLogin).setVisibility(View.GONE);
+
+                        // Credenciales incorrectas: el error queda visible bajo el campo
+                        // y se borra la contraseña para volver a escribirla.
+                        if (codigo == 401) {
+                            tilPassword.setError(getString(R.string.login_credenciales_invalidas));
+                            etPassword.setText("");
+                        }
                     }
 
                     @Override
