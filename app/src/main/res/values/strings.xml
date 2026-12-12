@@ -27,7 +27,7 @@
     <string name="login_mantener_sesion">Mantener mi sesión iniciada</string>
     <string name="login_boton">INGRESAR</string>
     <string name="login_campos_vacios">Por favor, complete todos los campos.</string>
-    <string name="login_credenciales_invalidas">Usuario y/o contraseña incorrecta.</string>
+    <string name="login_credenciales_invalidas">Usuario o contraseña incorrectos.</string>
     <string name="login_sin_cuenta">¿No tenés cuenta? Registrate</string>
 
     <string name="contacto_titulo">Contacto</string>

@@ -54,7 +54,8 @@ Punto de entrada. Tras unos segundos continúa hacia **Main**.
 ### Login y sesión
 
 - Usuario y contraseña validados contra la API.
-- Ante error: mensaje *Usuario y/o contraseña incorrecta.*
+- Ante error: mensaje *Usuario o contraseña incorrectos.* (visible bajo el campo contraseña).
+- Ícono de ojo para ver / ocultar la contraseña.
 - Token JWT guardado en sesión local y enviado en `Authorization: Bearer …`.
 - Cerrar sesión vuelve a modo visitante en Inicio.
 
